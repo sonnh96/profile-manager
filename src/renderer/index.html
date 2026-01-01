@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Profile Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Local Browser Profiles</h1>
+      <p class="subtitle">Local-only profiles with dedicated user-data directories</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Create / Update Profile</h2>
+        <form id="profile-form">
+          <input type="hidden" id="profile-id" />
+          <label>
+            Name
+            <input id="name" required />
+          </label>
+          <label>
+            Description
+            <input id="description" />
+          </label>
+          <label>
+            Tags (comma separated)
+            <input id="tags" placeholder="ads,search,backup" />
+          </label>
+          <button type="submit">Save Profile</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Extensions Library</h2>
+        <form id="extension-form" class="inline-form">
+          <label>
+            Extension folder paths (comma separated)
+            <input id="extension-paths" placeholder="/path/to/extA,/path/to/extB" />
+          </label>
+          <label>
+            Import mode
+            <select id="extension-source">
+              <option value="copied">Copy into app storage (recommended)</option>
+              <option value="linked">Link to local folder</option>
+            </select>
+          </label>
+          <button type="submit">Import Extensions</button>
+        </form>
+        <div id="extensions"></div>
+      </section>
+
+      <section class="card">
+        <h2>Local API</h2>
+        <div class="api-settings">
+          <label class="toggle">
+            <input type="checkbox" id="api-enabled" />
+            Enable Local API (127.0.0.1)
+          </label>
+          <label>
+            Port
+            <input id="api-port" type="number" min="1024" max="65535" />
+          </label>
+          <label>
+            Token
+            <input id="api-token" readonly />
+          </label>
+          <div class="api-actions">
+            <button id="api-save" type="button">Save API Settings</button>
+            <button id="api-rotate" type="button" class="secondary">Rotate Token</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Profiles</h2>
+        <div class="bulk-actions">
+          <div class="bulk-label">Bulk add extensions to selected profiles</div>
+          <div id="bulk-extensions"></div>
+          <button id="bulk-apply">Apply Extensions</button>
+        </div>
+        <div id="profiles"></div>
+      </section>
+    </main>
+
+    <template id="profile-row">
+      <div class="profile-row">
+        <input type="checkbox" class="select-profile" />
+        <div class="meta">
+          <div class="name"></div>
+          <div class="desc"></div>
+          <div class="tags"></div>
+          <div class="path"></div>
+          <div class="extensions"></div>
+        </div>
+        <div class="actions">
+          <button class="start">Start Session</button>
+          <button class="edit">Edit</button>
+          <button class="delete danger">Delete</button>
+        </div>
+      </div>
+    </template>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

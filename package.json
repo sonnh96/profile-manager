@@ -1,0 +1,32 @@
+{
+  "name": "local-browser-profile-manager",
+  "version": "0.1.0",
+  "description": "Electron-based local-only browser profile manager with SQLite storage",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "lint": "echo \"lint: configure ESLint/Prettier for the chosen stack\"",
+    "test": "echo \"test: add renderer/main tests once the stack is fixed\"",
+    "rebuild": "npm rebuild better-sqlite3 --runtime=electron --target=28.2.0 --disturl=https://electronjs.org/headers",
+    "postinstall": "npm run rebuild"
+  },
+  "dependencies": {
+    "better-sqlite3": "^8.7.0",
+    "keytar": "^7.9.0",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "electron": "^28.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "electron",
+    "sqlite",
+    "profile-manager",
+    "local-only"
+  ],
+  "author": "",
+  "license": "MIT"
+}
